@@ -1,0 +1,21 @@
+{
+  "name": "Codex Usage Monitor",
+  "short_name": "Codex Monitor",
+  "description": "即時查看 Codex Reset Credits 狀態",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#05090d",
+  "theme_color": "#05090d",
+  "orientation": "any",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
+

@@ -9,14 +9,18 @@
   },
   "type": "commonjs",
   "bin": {
-    "codex-reset-checker": "bin/codex-reset-checker.js"
+    "codex-reset-checker": "bin/codex-reset-checker.js",
+    "codex-reset-dashboard": "bin/codex-reset-dashboard.js"
   },
   "main": "bin/codex-reset-checker.js",
   "scripts": {
-    "test": "node test/codex-reset-checker.test.js"
+    "start": "node bin/codex-reset-dashboard.js",
+    "test": "node test/codex-reset-checker.test.js && node test/dashboard-server.test.js"
   },
   "files": [
     "bin",
+    "server",
+    "public",
     "scripts",
     "test",
     "README.md"

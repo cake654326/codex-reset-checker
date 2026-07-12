@@ -17,6 +17,21 @@
 npx @willh/codex-reset-checker
 ```
 
+啟動手機友善的 Web Dashboard：
+
+```bash
+npm start
+# 手機連上同一網路後開啟 http://<這台電腦的區域網路 IP>:3000
+```
+
+可用 `--host`、`--port` 與 `--auth` 指定監聽位置、連接埠與 Codex 登入檔：
+
+```bash
+codex-reset-dashboard --host 0.0.0.0 --port 3000 --auth ~/.codex/auth.json
+```
+
+Dashboard 每 30 秒由後端查詢並共用快取；所有瀏覽器只會讀取安全化的 `/api/status`，不會收到 Access Token。若要從外網存取，請使用 HTTPS、登入保護與 VPN 或 Tailscale，不要直接暴露 Node.js 連接埠。
+
 ![Codex 額度查詢結果](assets/codex-reset-checker-screenshot.png)
 
 * * *

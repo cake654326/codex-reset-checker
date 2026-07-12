@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05090d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Codex Monitor">
+  <title>Codex Usage Monitor</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="stylesheet" href="/styles.css?v=4">
+</head>
+<body>
+  <main class="dashboard" id="dashboard">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">CODEX</p>
+        <h1>Usage Monitor</h1>
+      </div>
+      <div class="system-status" id="systemStatus" data-state="empty" role="status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="systemStatusText">尚未取得資料</span>
+      </div>
+    </header>
+
+    <div class="alert" id="alert" role="alert" hidden></div>
+
+    <section class="hero-grid">
+      <article class="panel clock-panel">
+        <p class="date" id="currentDate">載入中</p>
+        <time class="clock" id="currentTime">--:--:--</time>
+        <p class="timezone">Asia / Taipei</p>
+      </article>
+
+      <article class="panel quota-panel" id="quotaPanel" data-level="unknown">
+        <p class="panel-label">可重置次數</p>
+        <div class="quota-value"><strong id="availableCount">—</strong><span>次</span></div>
+        <p class="quota-state" id="quotaState">等待資料</p>
+      </article>
+    </section>
+
+    <section class="usage-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">USAGE LIMITS</p>
+          <h2>使用額度</h2>
+        </div>
+        <span class="credit-total" id="usageStatus">等待資料</span>
+      </div>
+      <div class="usage-grid" id="usageList">
+        <div class="empty-state">尚未取得使用額度</div>
+      </div>
+    </section>
+
+    <section class="panel expiry-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">NEXT EXPIRY</p>
+          <h2>最近到期</h2>
+        </div>
+        <span class="expiry-badge" id="expiryBadge">等待資料</span>
+      </div>
+      <div class="expiry-content">
+        <time id="nearestExpiry">尚未取得額度資料</time>
+        <strong id="nearestRemaining">—</strong>
+      </div>
+    </section>
+
+    <section class="credits-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">RESET CREDITS</p>
+          <h2>額度明細</h2>
+        </div>
+        <span class="credit-total" id="creditTotal">0 筆</span>
+      </div>
+      <div class="credits-grid" id="creditsList">
+        <div class="empty-state">尚未取得額度資料</div>
+      </div>
+    </section>
+
+    <footer class="panel footer-panel">
+      <div class="update-meta">
+        <span>最後更新 <strong id="lastUpdated">—</strong></span>
+        <span>下一次更新 <strong id="nextRefresh">30 秒</strong></span>
+      </div>
+      <div class="controls">
+        <button type="button" id="refreshButton">立即更新</button>
+        <button type="button" class="secondary" id="wakeLockButton">螢幕常亮：未啟用</button>
+        <button type="button" class="icon-button" id="dimButton" aria-pressed="false" title="切換低亮度">低亮</button>
+        <button type="button" class="icon-button" id="fullscreenButton" title="進入全螢幕">全螢幕</button>
+      </div>
+      <p class="wake-note" id="wakeNote"></p>
+    </footer>
+  </main>
+  <script src="/app.js?v=3" defer></script>
+</body>
+</html>
